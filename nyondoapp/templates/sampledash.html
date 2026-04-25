@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYONDO Hardware - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wheat: #F5DFBB;
+            --dark-cyan: #0E9594;
+            --stormy-teal: #11686A;
+            --fiery: #F2542D;
+            --espresso: #562C2C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--wheat);
+            color: var(--espresso);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--espresso);
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding: 20px 0;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .logo {
+            padding: 0 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+
+        .logo h2 {
+            font-size: 1.4rem;
+            display: inline-block;
+        }
+
+        .logo i {
+            color: var(--fiery);
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: var(--wheat);
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        .logo .branch {
+            font-size: 0.7rem;
+            color: var(--fiery);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 5px 0;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            gap: 12px;
+        }
+
+        .nav-links li a i {
+            width: 24px;
+            font-size: 1.1rem;
+        }
+
+        .nav-links li a:hover {
+            background-color: var(--stormy-teal);
+        }
+
+        .nav-links li.active a {
+            background-color: var(--dark-cyan);
+            border-left: 4px solid var(--fiery);
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.75rem;
+            color: var(--wheat);
+            opacity: 0.7;
+        }
+
+        .sidebar-footer i {
+            margin-right: 5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 25px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--fiery);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: var(--espresso);
+            font-size: 1.8rem;
+        }
+
+        .header h1 i {
+            color: var(--dark-cyan);
+            margin-right: 10px;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .header .date {
+            text-align: right;
+        }
+
+        .header .date p {
+            color: var(--espresso);
+        }
+
+        .header .branch-tag {
+            font-size: 0.75rem;
+            color: var(--dark-cyan);
+            margin-top: 5px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--espresso);
+        }
+
+        .stat-card .trend {
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+
+        .stat-card .trend.up { color: #10b981; }
+        .stat-card .trend.down { color: var(--fiery); }
+
+        /* Card Sections */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--espresso);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            color: var(--dark-cyan);
+        }
+
+        .alert-box {
+            background: #fee2e2;
+            border-left: 4px solid var(--fiery);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .alert-box i {
+            color: var(--fiery);
+            margin-right: 8px;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            background-color: var(--wheat);
+            color: var(--espresso);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background-color: var(--wheat);
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-critical {
+            background: #fee2e2;
+            color: var(--fiery);
+        }
+
+        .badge-good {
+            background: #d1fae5;
+            color: #10b981;
+        }
+
+        .badge-warning {
+            background: #fed7aa;
+            color: #ea580c;
+        }
+
+        .btn {
+            background-color: var(--dark-cyan);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--stormy-teal);
+        }
+
+        .text-green { color: #10b981; }
+        .text-red { color: var(--fiery); }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-hard-hat"></i>
+            <h2>NYONDO Hardware</h2>
+            <p>Joggo - Light & Heavy Equipment</p>
+            <p class="branch"><i class="fas fa-map-marker-alt"></i> Located in Joggo (Coming to Later soon)</p>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="stock.html"><i class="fas fa-boxes"></i> Stock Management</a></li>
+            <li><a href="pos.html"><i class="fas fa-shopping-cart"></i> Point of Sale</a></li>
+            <li><a href="scheme.html"><i class="fas fa-users"></i> Salary Earners Scheme</a></li>
+            <li><a href="suppliers.html"><i class="fas fa-truck"></i> Suppliers Credit</a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-line"></i> Sales Reports</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p><i class="fas fa-map-pin"></i> Joggo Main Branch</p>
+            <p><i class="fas fa-rocket"></i> Coming to Later soon!</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-home"></i> Welcome back, Admin</h1>
+                <p>NYONDO General Hardware LTD - Joggo Branch</p>
+                <p class="branch-tag"><i class="fas fa-star"></i> Expanding to Later soon! <i class="fas fa-star"></i></p>
+            </div>
+            <div class="date">
+                <p id="currentDate"></p>
+                <p class="branch-tag"><i class="fas fa-map-marker-alt"></i> Joggo | Later (Coming)</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" style="border-top-color: var(--dark-cyan);">
+                <i class="fas fa-money-bill-wave" style="color: var(--dark-cyan);"></i>
+                <h3>Today's Sales</h3>
+                <div class="value">UGX 2,450,000</div>
+                <div class="trend up"><i class="fas fa-arrow-up"></i> 12% from yesterday</div>
+            </div>
+            <div class="stat-card" style="border-top-color: var(--stormy-teal);">
+                <i class="fas fa-boxes" style="color: var(--stormy-teal);"></i>
+                <h3>Total Stock Value</h3>
+                <div class="value">UGX 48,200,000</div>
+                <div class="trend down"><i class="fas fa-exclamation-triangle"></i> 3 items low in stock</div>
+            </div>
+            <div class="stat-card" style="border-top-color: var(--fiery);">
+                <i class="fas fa-users" style="color: var(--fiery);"></i>
+                <h3>Active Scheme Members</h3>
+                <div class="value">147</div>
+                <div class="trend up"><i class="fas fa-plus"></i> +12 this month</div>
+            </div>
+            <div class="stat-card" style="border-top-color: var(--espresso);">
+                <i class="fas fa-truck" style="color: var(--espresso);"></i>
+                <h3>Supplier Debt</h3>
+                <div class="value">UGX 5,600,000</div>
+                <div class="trend down">Due in 5 days: UGX 2,100,000</div>
+            </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="card">
+            <h2><i class="fas fa-exclamation-triangle"></i> Low Stock Alert</h2>
+            <div class="alert-box">
+                <i class="fas fa-bell"></i> <strong>Action Required:</strong> Restock the following items immediately at Joggo branch!
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Item</th><th>Current Stock</th><th>Reorder Level</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-industry"></i> Cem II N (50kg) <span style="font-size:0.7rem; color:#999;">📍 Joggo</span></td>
+                            <td class="text-red"><strong>32 bags</strong></td>
+                            <td>100 bags</td>
+                            <td><span class="badge badge-critical"><i class="fas fa-circle"></i> CRITICAL</span></td>
+                            <td><button class="btn"><i class="fas fa-shopping-cart"></i> Order Now</button></td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-chart-line"></i> 12mm Iron Bars <span style="font-size:0.7rem; color:#999;">📍 Joggo</span></td>
+                            <td class="text-red"><strong>45 pcs</strong></td>
+                            <td>200 pcs</td>
+                            <td><span class="badge badge-critical"><i class="fas fa-circle"></i> CRITICAL</span></td>
+                            <td><button class="btn"><i class="fas fa-shopping-cart"></i> Order Now</button></td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-tools"></i> Roofing Nails 5kg</td>
+                            <td class="text-green"><strong>15 packs</strong></td>
+                            <td>10 packs</td>
+                            <td><span class="badge badge-good"><i class="fas fa-check-circle"></i> Adequate</span></td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="card">
+            <h2><i class="fas fa-clock"></i> Recent Transactions - Joggo Branch</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Time</th><th>Customer</th><th>Items</th><th>Amount</th><th>Transport</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10:30 AM</td><td>John Mukasa (Retailer) <span style="font-size:0.7rem; color:#999;"><i class="fas fa-map-pin"></i> Joggo</span></td><td>20 bags cement, 50 bars</td><td class="text-green"><strong>UGX 1,240,000</strong></td><td class="text-green"><i class="fas fa-check-circle"></i> Free</td></tr>
+                        <tr><td>09:15 AM</td><td>Sarah Nabatanzi <span style="font-size:0.7rem; color:#999;"><i class="fas fa-map-pin"></i> Later resident</span></td><td>10 iron sheets (gauge 30)</td><td class="text-green"><strong>UGX 850,000</strong></td><td class="text-green"><i class="fas fa-check-circle"></i> Free</td></tr>
+                        <tr><td>08:45 AM</td><td>James Lwanga <span style="font-size:0.7rem; color:#999;"><i class="fas fa-map-pin"></i> Joggo</span></td><td>2 wheelbarrows, 5kg nails</td><td><strong>UGX 320,000</strong></td><td class="text-red">UGX 30,000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Supplier Credit -->
+        <div class="card">
+            <h2><i class="fas fa-truck"></i> Supplier Credit Reminders</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Supplier</th><th>Items Supplied</th><th>Credit Amount</th><th>Due Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Tororo Cement Depot</td><td>500 bags Cem II N <span style="font-size:0.7rem; color:#999;">📍 Joggo</span></td><td>UGX 14,500,000</td><td class="text-red">2026-05-15</td><td><span class="badge badge-critical"><i class="fas fa-clock"></i> 5 days left</span></td></tr>
+                        <tr><td>Steel Rolling Mills</td><td>1000 pcs 12mm bars <span style="font-size:0.7rem; color:#999;">📍 For Later</span></td><td>UGX 15,500,000</td><td class="text-green">2026-06-01</td><td><span class="badge badge-good"><i class="fas fa-check"></i> 22 days left</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 15px; padding: 12px; background: var(--wheat); border-radius: 8px;">
+                <p style="font-size: 0.85rem;"><i class="fas fa-info-circle" style="color: var(--dark-cyan);"></i> <strong>Note:</strong> Supplier deliveries for Later branch will start in June 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('currentDate').textContent = formattedDate;
+    </script>
+</body>
+</html>

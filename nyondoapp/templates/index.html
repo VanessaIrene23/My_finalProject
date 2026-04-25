@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYONDO Hardware - Quality Construction Equipment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wheat: #F5DFBB;
+            --dark-cyan: #0E9594;
+            --stormy-teal: #11686A;
+            --fiery: #F2542D;
+            --espresso: #562C2C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--wheat);
+            color: var(--espresso);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--espresso);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--fiery);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: var(--wheat);
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--fiery);
+        }
+
+        .nav-links a.active {
+            color: var(--fiery);
+            border-bottom: 2px solid var(--fiery);
+        }
+
+        .btn-login {
+            background-color: var(--dark-cyan);
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--stormy-teal);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--espresso) 0%, var(--stormy-teal) 100%);
+            color: white;
+            padding: 60px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--fiery);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--fiery);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-cyan);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--espresso);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 12rem;
+            color: var(--wheat);
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--espresso);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--dark-cyan);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--espresso);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Products Preview */
+        .products-preview {
+            background-color: white;
+            padding: 60px 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--wheat);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--dark-cyan);
+        }
+
+        .product-card i {
+            font-size: 2.5rem;
+            color: var(--dark-cyan);
+            margin-bottom: 15px;
+        }
+
+        .product-card h4 {
+            color: var(--espresso);
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            color: var(--fiery);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Scheme Section */
+        .scheme-section {
+            padding: 60px 50px;
+            background: linear-gradient(135deg, var(--wheat) 0%, white 100%);
+        }
+
+        .scheme-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .scheme-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .scheme-content h2 {
+            font-size: 1.8rem;
+            color: var(--espresso);
+            margin-bottom: 20px;
+        }
+
+        .scheme-content ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .scheme-content li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scheme-content li i {
+            color: var(--dark-cyan);
+            width: 25px;
+        }
+
+        .scheme-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            background: var(--espresso);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .scheme-image i {
+            font-size: 5rem;
+            color: var(--fiery);
+            margin-bottom: 20px;
+        }
+
+        .scheme-image h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .scheme-image p {
+            color: var(--wheat);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Eligibility Checker Section */
+        .eligibility-section {
+            padding: 60px 50px;
+            background: white;
+        }
+
+        .eligibility-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--wheat) 0%, white 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid var(--dark-cyan);
+        }
+
+        .eligibility-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eligibility-header i {
+            font-size: 3rem;
+            color: var(--dark-cyan);
+            margin-bottom: 15px;
+        }
+
+        .eligibility-header h2 {
+            color: var(--espresso);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .eligibility-header p {
+            color: #666;
+        }
+
+        .eligibility-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--espresso);
+            font-size: 0.9rem;
+        }
+
+        .input-group label i {
+            color: var(--dark-cyan);
+            margin-right: 8px;
+        }
+
+        .input-group input {
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--dark-cyan);
+        }
+
+        .input-group .hint {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .minimum-note {
+            background: var(--espresso);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .minimum-note i {
+            margin-right: 8px;
+            color: var(--fiery);
+        }
+
+        .check-btn {
+            background-color: var(--dark-cyan);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover {
+            background-color: var(--stormy-teal);
+            transform: translateY(-2px);
+        }
+
+        /* Result Box (Hidden by default, shown after form submission) */
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-eligible {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+        }
+
+        .result-eligible i {
+            color: #10b981;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .result-eligible h3 {
+            color: #065f46;
+        }
+
+        .result-eligible p {
+            color: #065f46;
+        }
+
+        .result-ineligible {
+            background: #fee2e2;
+            border-left: 4px solid var(--fiery);
+        }
+
+        .result-ineligible i {
+            color: var(--fiery);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .result-ineligible h3 {
+            color: var(--espresso);
+        }
+
+        .result-ineligible p {
+            color: var(--espresso);
+        }
+
+        .result-box .btn-register {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: var(--dark-cyan);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .result-box .btn-register:hover {
+            background-color: var(--stormy-teal);
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--espresso);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--fiery);
+        }
+
+        .stat-item p {
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-card i.fa-quote-left {
+            color: var(--dark-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .testimonial-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .customer-name {
+            font-weight: bold;
+            color: var(--espresso);
+        }
+
+        .customer-title {
+            font-size: 0.8rem;
+            color: var(--fiery);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--dark-cyan) 0%, var(--stormy-teal) 100%);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background-color: var(--fiery);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background-color: white;
+            color: var(--dark-cyan);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--espresso);
+            color: white;
+            padding: 50px 50px 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--fiery);
+        }
+
+        .footer-col p {
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin: 10px 0;
+        }
+
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--fiery);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            background: rgba(255,255,255,0.1);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--fiery);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .features {
+                padding: 40px 20px;
+            }
+            .products-preview {
+                padding: 40px 20px;
+            }
+            .scheme-section {
+                padding: 40px 20px;
+            }
+            .eligibility-section {
+                padding: 40px 20px;
+            }
+            .eligibility-container {
+                padding: 25px;
+            }
+            .stats {
+                padding: 40px 20px;
+            }
+            .testimonials {
+                padding: 40px 20px;
+            }
+            .cta {
+                padding: 40px 20px;
+            }
+            .footer {
+                padding: 40px 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-hard-hat"></i>
+            <div>
+                <h1>NYONDO Hardware</h1>
+                <p>Joggo - Light & Heavy Equipment</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="stock.html">Stock</a></li>
+            <li><a href="pos.html">Point of Sale</a></li>
+            <li><a href="sales.html">Sales Desk</a></li>
+            <li><a href="scheme.html">Scheme</a></li>
+            <li><a href="suppliers.html">Suppliers</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+        <a href="index.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Staff Login</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Trusted Partner for <span>Quality Construction</span> Equipment</h1>
+            <p>NYONDO General Hardware LTD provides premium construction materials at competitive prices. Serving Joggo and expanding to Later soon!</p>
+            <div class="hero-buttons">
+                <a href="pos.html" class="btn-primary"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+                <a href="scheme.html" class="btn-outline"><i class="fas fa-users"></i> Join Salary Scheme</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-tools"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Choose NYONDO Hardware?</h2>
+        <p class="section-subtitle">We provide the best construction solutions in Joggo and beyond</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-truck"></i>
+                <h3>Free Delivery</h3>
+                <p>Free transport for orders over UGX 500,000 within 10km of Joggo branch</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Salary Earners Scheme</h3>
+                <p>Deposit for cement, iron sheets, and bars - pick when you're ready</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-award"></i>
+                <h3>Quality Guaranteed</h3>
+                <p>Direct from factory depots - authentic, high-quality materials</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-clock"></i>
+                <h3>Wholesale & Retail</h3>
+                <p>Best prices for wholesalers, retailers, and individual buyers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview -->
+    <section class="products-preview">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">High-quality construction materials for every project</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <i class="fas fa-industry"></i>
+                <h4>Cement</h4>
+                <p>Cem II N & Cem III N</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Iron Bars</h4>
+                <p>10mm, 12mm, 16mm</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-home"></i>
+                <h4>Iron Sheets</h4>
+                <p>Various colors & gauges</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-tools"></i>
+                <h4>Nails</h4>
+                <p>1,3,4,5 inch & roofing</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-truck"></i>
+                <h4>Wheelbarrows</h4>
+                <p>Heavy duty</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-border-all"></i>
+                <h4>Wire Mesh</h4>
+                <p>Standard quality</p>
+            </div>
+            <div class="product-card">
+                <i class="fas fa-fence"></i>
+                <h4>Barbed Wire</h4>
+                <p>High & low tensile</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Salary Scheme Section -->
+    <section class="scheme-section">
+        <div class="scheme-container">
+            <div class="scheme-content">
+                <h2><i class="fas fa-users"></i> Salary Earners Scheme</h2>
+                <p>Designed for salaried individuals to build their homes step by step.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Register with National ID and phone number</li>
+                    <li><i class="fas fa-check-circle"></i> Deposit any amount towards cement, iron sheets, or bars</li>
+                    <li><i class="fas fa-check-circle"></i> Pick your goods when you're ready</li>
+                    <li><i class="fas fa-check-circle"></i> Temporary receipt for every transaction</li>
+                    <li><i class="fas fa-check-circle"></i> Transparent balance tracking</li>
+                </ul>
+                <a href="scheme.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Register Today <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="scheme-image">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Active Members</h3>
+                <p>147+</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Deposited: UGX 15.2M</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Checker Section -->
+    <section class="eligibility-section">
+        <div class="eligibility-container">
+            <div class="eligibility-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>Check Your Eligibility</h2>
+                <p>Find out if you qualify for the Salary Earners Scheme</p>
+            </div>
+            
+            <form class="eligibility-form" action="#" method="POST">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" name="full_name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-id-card"></i> NIN Number</label>
+                    <input type="text" name="nin" placeholder="Enter your National ID number" required>
+                    <span class="hint">Format: CM890123456789</span>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-building"></i> Employer Name</label>
+                    <input type="text" name="employer" placeholder="Where do you work?" required>
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Monthly Salary (UGX)</label>
+                    <input type="number" name="salary" id="salaryInput" placeholder="Enter your monthly salary" required min="50000">
+                    <span class="hint">Minimum monthly salary required: UGX 50,000</span>
+                </div>
+                
+                <div class="minimum-note">
+                    <i class="fas fa-info-circle"></i> Minimum deposit amount to start the scheme is UGX 50,000
+                </div>
+                
+                <button type="submit" class="check-btn" onclick="checkEligibility()"><i class="fas fa-check-circle"></i> Check Eligibility</button>
+            </form>
+            
+            <!-- Result Box - Shows after form submission -->
+            <div id="resultBox" class="result-box">
+                <!-- Content will be shown based on eligibility -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>12+</h3>
+                <p>Years of Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>10,000+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <h3>147+</h3>
+                <p>Scheme Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Products Delivered Monthly</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Trusted by builders, contractors, and homeowners across Joggo</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"NYONDO Hardware has the best prices for cement in Joggo. Their salary scheme helped me build my house without stress!"</p>
+                <div class="customer-name">Dorcus Tumulamye</div>
+                <div class="customer-title">Contractor</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"Reliable supplier with quality iron sheets and bars. Delivery is always on time and customer service is excellent."</p>
+                <div class="customer-name">Sarah Mirembe</div>
+                <div class="customer-title">Homeowner</div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"The salary earners scheme is a game changer. I deposit monthly and pick materials when I need them. Highly recommend!"</p>
+                <div class="customer-name">Grace Bawuza</div>
+                <div class="customer-title">Scheme Member</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Visit our Joggo branch or contact us for the best construction materials</p>
+        <a href="pos.html" class="btn-cta"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>NYONDO Hardware</h3>
+                <p>Your trusted partner for quality construction equipment in Joggo. Coming to Later soon!</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="stock.html">Stock Management</a></li>
+                    <li><a href="pos.html">Point of Sale</a></li>
+                    <li><a href="scheme.html">Salary Earners Scheme</a></li>
+                    <li><a href="suppliers.html">Suppliers Credit</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Joggo Main Branch, Uganda</li>
+                    <li><i class="fas fa-phone"></i> +256 700 000 000</li>
+                    <li><i class="fas fa-envelope"></i> info@nyondohardware.com</li>
+                    <li><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 6:00 PM</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Opening Soon</h3>
+                <ul>
+                    <li><i class="fas fa-rocket"></i> Later Branch - June 2026</li>
+                    <li><i class="fas fa-truck"></i> Expanded Delivery Zone</li>
+                    <li><i class="fas fa-gem"></i> More Products Coming</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NYONDO General Hardware LTD. All rights reserved. | Located in Joggo | Coming to Later soon</p>
+        </div>
+    </footer>
+
+    <script>
+        function checkEligibility() {
+            const salaryInput = document.getElementById('salaryInput');
+            const salary = parseInt(salaryInput.value);
+            const resultBox = document.getElementById('resultBox');
+            
+            if (!salaryInput.value || salary < 50000) {
+                // Not eligible
+                resultBox.innerHTML = `
+                    <div class="result-ineligible">
+                        <i class="fas fa-times-circle"></i>
+                        <h3>Not Eligible at this time</h3>
+                        <p>Minimum monthly salary requirement is <strong>UGX 50,000</strong>.</p>
+                        <p>Your entered salary: UGX ${salary ? salary.toLocaleString() : '0'}</p>
+                        <p style="margin-top: 10px;">Please ensure you have a stable monthly income to join the scheme.</p>
+                        <a href="scheme.html" class="btn-register">Learn More</a>
+                    </div>
+                `;
+                resultBox.classList.add('show');
+            } else {
+                // Eligible
+                resultBox.innerHTML = `
+                    <div class="result-eligible">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>CONGRATULATIONS! You are Eligible!</h3>
+                        <p>Based on your monthly salary of <strong>UGX ${salary.toLocaleString()}</strong>, you qualify for the NYONDO Salary Earners Scheme!</p>
+                        <p><strong>What you get:</strong> Deposit for cement, iron sheets, and iron bars at any time. Pick when ready.</p>
+                        <p><strong>Minimum deposit:</strong> UGX 50,000</p>
+                        <a href="scheme.html" class="btn-register">Register Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                resultBox.classList.add('show');
+            }
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
