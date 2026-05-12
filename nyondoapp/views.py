@@ -4,6 +4,9 @@ from django.shortcuts import render
 def index(request):
     return render(request, "index.html")
 
+def dashboardPage(request):
+    return render(request,"dashboardPage.html")
+
 def stockPage(request):
     return render(request,"stockPage.html")
 

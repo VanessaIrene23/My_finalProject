@@ -21,6 +21,7 @@ from nyondoapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
+    path('dashboard/', views.dashboardPage, name='dasboard'),
     path('stock/', views.stockPage, name='stock'),
     path('sales/', views.salesPage, name='sales'),
     path('reports/', views.reportsPage, name='reports'),

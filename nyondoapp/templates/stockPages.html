@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYONDO Hardware | Stock Entry Form</title>
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #dce5ec 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .stock-container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .stock-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* ---------- HEADER ---------- */
+        .card-header {
+            background: #0a2f2c;
+            padding: 1.6rem 2.2rem;
+            color: white;
+        }
+
+        .card-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header h1::before {
+            content: "🏗️";
+            font-size: 2rem;
+        }
+
+        .card-header .subhead {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 8px;
+            border-left: 3px solid #d9a13b;
+            padding-left: 12px;
+        }
+
+        /* ---------- FORM BODY ---------- */
+        .card-body {
+            padding: 2.2rem 2.2rem 2rem;
+        }
+
+        /* grid layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.6rem 2rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* input groups */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #1e4a5f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group label i {
+            font-style: normal;
+            font-size: 1rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #fefefe;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            color: #0f172a;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            border-color: #0a2f2c;
+            box-shadow: 0 0 0 3px rgba(10, 47, 44, 0.12);
+            background: white;
+        }
+
+        /* required star */
+        .required-star {
+            color: #dc2626;
+            margin-left: 2px;
+            font-size: 0.7rem;
+        }
+
+        /* helper text */
+        .field-hint {
+            font-size: 0.7rem;
+            color: #5f7d95;
+            background: #f1f5f9;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            width: fit-content;
+            margin-top: 4px;
+        }
+
+        /* specification group special styling */
+        .spec-highlight {
+            background: #fefce8;
+            border-radius: 16px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            color: #8b6b2d;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        /* payment options can be select, we keep consistent */
+        /* button */
+        .btn-submit {
+            background: #0a2f2c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 2rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-submit:hover {
+            background: #1e5a54;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px -10px rgba(10, 47, 44, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        /* info panel */
+        .info-panel {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            margin-top: 1.8rem;
+            border: 1px solid #e9edf2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e4a5f;
+            background: #e6f0ec;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+        }
+
+        .info-text {
+            font-size: 0.75rem;
+            color: #2c5a6e;
+        }
+
+        hr {
+            margin: 0.8rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #cbdbe0, transparent);
+        }
+
+        /* responsive */
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .card-body {
+                padding: 1.5rem;
+            }
+            .card-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* custom select arrow */
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%233f5e6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="stock-container">
+    <div class="stock-card">
+        <div class="card-header">
+            <h1>➕ New Stock Entry</h1>
+            <div class="subhead">
+                NYONDO General Hardware LTD — Nansana | Light & Heavy Construction Equipment<br>
+                Cement · Iron Bars · Nails · Wheelbarrows · Wire Mesh · Barbed Wires · Iron Sheets
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- 
+                ================================================================
+                PURE HTML FORM — NO JAVASCRIPT
+                This form sends POST data to your Python backend (Django/Flask).
+                All business logic (validation, saving to DB) handled by your views/models.
+                Attributes: method="post" and action points to your stock creation endpoint.
+                ================================================================
+            -->
+            <form action="/stock/add/" method="post" id="stockEntryForm">
+                <!-- CSRF token placeholder (adjust for Django/Flask-WTF) -->
+                <!-- <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}"> -->
+                
+                <div class="form-grid">
+                    <!-- 1. ITEM NAME -->
+                    <div class="input-group full-width">
+                        <label><i>📦</i> Name of the Item <span class="required-star">*</span></label>
+                        <input type="text" name="item_name" id="item_name" 
+                               placeholder="e.g., Cement CEM II N, Iron Bar 12mm, Wheelbarrow Heavy Duty" 
+                               required autocomplete="off">
+                        <span class="field-hint">Full product name as it appears in inventory</span>
+                    </div>
+
+                    <!-- 2. ITEM QUANTITY -->
+                    <div class="input-group">
+                        <label><i>🔢</i> Item Quantity <span class="required-star">*</span></label>
+                        <input type="number" name="quantity" id="quantity" 
+                               step="1" min="1" value="1" required>
+                    </div>
+
+                    <!-- 3. UNIT COST -->
+                    <div class="input-group">
+                        <label><i>💰</i> Unit Cost (UGX) <span class="required-star">*</span></label>
+                        <input type="number" name="unit_cost" id="unit_cost" 
+                               step="0.01" min="0" value="0.00" required>
+                    </div>
+
+                    <!-- 4. UNIT PRICE -->
+                    <div class="input-group">
+                        <label><i>🏷️</i> Unit Price (UGX) <span class="required-star">*</span></label>
+                        <input type="number" name="unit_price" id="unit_price" 
+                               step="0.01" min="0" value="0.00" required>
+                    </div>
+
+                    <!-- 5. DATE OF STOCK (date picker) -->
+                    <div class="input-group">
+                        <label><i>📅</i> Date of Stock <span class="required-star">*</span></label>
+                        <input type="date" name="stock_date" id="stock_date" required>
+                        <span class="field-hint">Select stock arrival / registration date</span>
+                    </div>
+
+                    <!-- 6. ITEM SUPPLIER -->
+                    <div class="input-group">
+                        <label><i>🏭</i> Item Supplier</label>
+                        <input type="text" name="supplier" id="supplier" 
+                               placeholder="e.g., Tororo Cement Depot, Steel Rolling Mills">
+                        <span class="field-hint">Supplier name (optional but recommended)</span>
+                    </div>
+
+                    <!-- 7. PRODUCT SPECIFICATION (with sizes for nails, cement, iron sheets, bars) -->
+                    <div class="input-group full-width">
+                        <label><i>⚙️</i> Product Specification / Size Variant <span class="required-star">*</span></label>
+                        <select name="product_specification" id="product_specification" required>
+                            <option value="" disabled selected>– Select specification –</option>
+                            
+                            <optgroup label="🧱 CEMENT (Types)">
+                                <option value="Cement CEM II N 32.5R (50kg bag)">Cement CEM II N 32.5R (50kg bag) – Standard grade</option>
+                                <option value="Cement CEM III N 42.5N (50kg bag)">Cement CEM III N 42.5N (50kg bag) – High strength</option>
+                            </optgroup>
+                            
+                            <optgroup label="🔩 IRON BARS (Diameter)">
+                                <option value="Iron bar 10mm (12m length)">Iron bar 10mm (12m length) – Light construction</option>
+                                <option value="Iron bar 12mm (12m length)">Iron bar 12mm (12m length) – Medium duty</option>
+                                <option value="Iron bar 16mm (12m length)">Iron bar 16mm (12m length) – Heavy duty</option>
+                            </optgroup>
+                            
+                            <optgroup label="📌 NAILS (5kg packs, various sizes)">
+                                <option value="Nails 1 inch (5kg pack)">Nails 1 inch – 5kg pack</option>
+                                <option value="Nails 3 inch (5kg pack)">Nails 3 inch – 5kg pack</option>
+                                <option value="Nails 4 inch (5kg pack)">Nails 4 inch – 5kg pack</option>
+                                <option value="Nails 5 inch (5kg pack)">Nails 5 inch – 5kg pack</option>
+                                <option value="Roofing Nails (5kg pack)">Roofing Nails – 5kg pack (galvanized)</option>
+                            </optgroup>
+                            
+                            <optgroup label="🛠️ IRON SHEETS (Gauge & Color)">
+                                <option value="Iron sheet gauge 28 (0.4mm) - plain">Iron sheet gauge 28 (0.4mm) – Plain silver</option>
+                                <option value="Iron sheet gauge 30 (0.3mm) - plain">Iron sheet gauge 30 (0.3mm) – Plain silver</option>
+                                <option value="Iron sheet gauge 28 (0.4mm) - colored (blue/green)">Iron sheet gauge 28 (0.4mm) – Colored (blue/green/red)</option>
+                                <option value="Iron sheet gauge 30 (0.3mm) - colored">Iron sheet gauge 30 (0.3mm) – Colored</option>
+                            </optgroup>
+                            
+                            <optgroup label="🧺 OTHER EQUIPMENT">
+                                <option value="Wheelbarrow heavy duty (100kg capacity)">Wheelbarrow heavy duty (100kg capacity)</option>
+                                <option value="Wheelbarrow standard (80kg capacity)">Wheelbarrow standard (80kg capacity)</option>
+                                <option value="Wire mesh 6mm (2.1m x 3.6m)">Wire mesh 6mm – 2.1m x 3.6m panel</option>
+                                <option value="Barbed wire high tensile (1 roll ~200m)">Barbed wire – High tensile (1 roll)</option>
+                                <option value="Barbed wire low tensile (1 roll ~200m)">Barbed wire – Low tensile (1 roll)</option>
+                            </optgroup>
+                        </select>
+                        <span class="field-hint">🔧 Choose specific size / gauge / grade (includes nail inches, bar mm, cement type)</span>
+                    </div>
+
+                    <!-- 8. MODE OF PAYMENT (Dropdown) -->
+                    <div class="input-group full-width">
+                        <label><i>💳</i> Mode of Payment <span class="required-star">*</span></label>
+                        <select name="payment_mode" id="payment_mode" required>
+                            <option value="" disabled selected>– Select payment method –</option>
+                            <option value="Cash">💵 Cash (Direct payment)</option>
+                            <option value="Credit Card">💳 Credit Card</option>
+                            <option value="Debit Card">💳 Debit Card</option>
+                            <option value="Bank Transfer">🏦 Bank Transfer (EFT)</option>
+                            <option value="Mobile Money">📱 Mobile Money (MTN / Airtel)</option>
+                            <option value="Supplier Credit">📝 Supplier Credit (Pay later on agreed terms)</option>
+                            <option value="Cheque">📄 Cheque</option>
+                        </select>
+                        <span class="field-hint">Choose how this stock purchase was paid</span>
+                    </div>
+                </div>
+
+                <!-- ADD STOCK BUTTON -->
+                <button type="submit" class="btn-submit">
+                    <span>➕</span> ADD STOCK TO INVENTORY
+                </button>
+
+                <!-- informative footer -->
+                <div class="info-panel">
+                    <span class="info-badge">📋 Stock Rules</span>
+                    <span class="info-text">✔️ Unit cost = purchase price per unit &nbsp;|&nbsp; ✔️ Unit price = selling price &nbsp;|&nbsp; ✔️ Supplier credit handled separately</span>
+                </div>
+                
+                <p style="font-size: 0.7rem; text-align: center; color: #5f7d95; margin-top: 1rem;">
+                    <span class="required-star">*</span> Required fields. Form data is submitted to server (Python backend). No JavaScript processing.
+                </p>
+            </form>
+
+            <!-- small reference for product specification clarity -->
+            <hr>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.7rem; color: #3f6b62; margin-top: 0.5rem;">
+                <div>📌 <strong>Nail sizes:</strong> 1", 3", 4", 5" & roofing nails (5kg packs)</div>
+                <div>🧱 <strong>Cement:</strong> CEM II N / CEM III N</div>
+                <div>🔩 <strong>Iron bars:</strong> 10mm, 12mm, 16mm</div>
+                <div>🛠️ <strong>Iron sheets:</strong> gauge 28 / 30, plain or colored</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
